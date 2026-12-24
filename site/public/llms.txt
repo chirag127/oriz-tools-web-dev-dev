@@ -1,6 +1,6 @@
 # oriz·dev — developer multitool
 
-> Keyboard-first developer multitool. Ten dev tools in one terminal-styled page: JSON, base64, JWT, URL, UUID, timestamp, cron, hash, diff, regex. 100% client-side — no upload, no signup, no API key. Optional AI polish via g4f (gpt4free) with provider failover. Static Astro + React 19, Tailwind v4, PWA-installable, hosted on Cloudflare Pages.
+> Keyboard-first developer multitool. Ten dev tools in one page: JSON, base64, JWT, URL, UUID, timestamp, cron, hash, diff, regex. Core tools run locally with no signup or API key. Optional AI actions send input to third-party services; do not include private data. Static Astro + React 19, Tailwind v4, PWA-installable.
 
 ## Live app
 
@@ -21,7 +21,7 @@
 
 ## AI (optional)
 
-- [AI polish](https://dev.oriz.in): explain a regex / JWT payload / cron expression, or generate a regex from plain English — powered by [@chirag127/oz-ai](https://github.com/chirag127/design-system) wrapping g4f/gpt4free with multi-provider failover, no key. Core tools work with AI fully offline.
+- [AI polish](https://dev.oriz.in): explain a regex / JWT payload / cron expression, or generate a regex from plain English — powered by [@chirag127/oz-ai](https://github.com/chirag127/design-system) wrapping g4f/gpt4free with multi-provider failover, no key. AI actions send the selected input to third-party services. Core tools work without AI.
 
 ## Meta
 

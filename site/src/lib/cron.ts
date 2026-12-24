@@ -28,17 +28,25 @@ function field(
   if (spec === '*') return { every: true, phrase: '', list: [] }
   const list: number[] = []
   for (const part of spec.split(',')) {
-    const step = part.includes('/') ? part.split('/') : [part, '1']
-    const stepN = Number(step[1])
-    const rangePart = step[0]
+    const match = /^(\*|\d+(?:-\d+)?)(?:\/(\d+))?$/.exec(part)
+    if (!match) throw new Error(`invalid cron field: ${spec}`)
+    const stepN = match[2] === undefined ? 1 : Number(match[2])
+    if (!Number.isSafeInteger(stepN) || stepN < 1) throw new Error(`invalid cron step: ${spec}`)
+    const rangePart = match[1]
+    let start: number
+    let end: number
     if (rangePart === '*') {
-      for (let i = min; i <= max; i += stepN) list.push(i)
-    } else if (rangePart.includes('-')) {
-      const [a, b] = rangePart.split('-').map(Number)
-      for (let i = a; i <= b; i += stepN) list.push(i)
+      start = min
+      end = max
     } else {
-      list.push(Number(rangePart))
+      const bounds = rangePart.split('-').map(Number)
+      start = bounds[0]
+      end = bounds[1] ?? (match[2] === undefined ? start : max)
     }
+    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < min || end > max || start > end) {
+      throw new Error(`cron field out of range (${min}-${max}): ${spec}`)
+    }
+    for (let i = start; i <= end; i += stepN) list.push(i)
   }
   const uniq = [...new Set(list)].filter((n) => n >= min && n <= max).sort((a, b) => a - b)
   // step over whole range → "every N"
@@ -68,6 +76,8 @@ export function explainCron(expr: string): CronResult {
     const stepHour = hourS.match(/^\*\/(\d+)$/)
     if (stepMin) {
       bits.push(`every ${stepMin[1]} minutes`)
+      if (stepHour) bits.push(`every ${stepHour[1]} hours`)
+      else if (!hour.every) bits.push(`past hour ${hour.phrase}`)
     } else if (min.every && hour.every) {
       bits.push('every minute')
     } else if (min.every) {

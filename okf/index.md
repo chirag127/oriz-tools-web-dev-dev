@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-tools-web-dev-dev knowledge"
 description: "Repository scope, commands, and navigation for oriz-tools-web-dev-dev within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-tools-web-dev-dev knowledge

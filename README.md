@@ -11,7 +11,7 @@
 
 If this is useful, please ⭐ [star the repo](https://github.com/chirag127/oriz-dev) — it helps others find it.
 
-**100% client-side — no upload, no signup, no key, free.** Every byte you paste stays in your browser tab.
+**Core tools run locally — no signup, no key, free.** Optional AI actions send the selected input to third-party AI services. Do not use AI actions with private data.
 
 ## How it works
 
@@ -19,8 +19,9 @@ If this is useful, please ⭐ [star the repo](https://github.com/chirag127/oriz-
 flowchart TD
   K[Keyboard 0–9<br/>switch tool] --> W[Workbench React island]
   W --> N[Native browser APIs<br/>JSON.parse · atob/btoa · TextEncoder<br/>crypto.subtle · crypto.randomUUID · Intl · RegExp]
-  N --> O[Result — never leaves the tab]
-  AI[oz-ai g4f<br/>explain / generate] -. optional .-> W
+  N --> O[Local core-tool result]
+  W -. explicit AI action sends input .-> AI[oz-ai g4f<br/>third-party AI services]
+  AI -. response .-> W
 ```
 
 ## Tools
@@ -46,7 +47,7 @@ Explain a regex / JWT payload / cron expression, or generate a regex from a desc
 
 ## Privacy
 
-Nothing is uploaded. All parsing, hashing, and diffing runs locally with native browser APIs (`JSON.parse`, `atob`/`btoa`, `TextEncoder`, `crypto.subtle`, `crypto.randomUUID`, `Intl`, `RegExp`). Heavy code paths lazy-load only on use.
+Core parsing, hashing, and diffing run locally with native browser APIs (`JSON.parse`, `atob`/`btoa`, `TextEncoder`, `crypto.subtle`, `crypto.randomUUID`, `Intl`, `RegExp`). Files selected for hashing are not uploaded. Optional AI actions send the selected regex, decoded JWT payload, cron expression, or generation description to third-party AI services. Do not send tokens, personal data, credentials, or confidential content through those actions. Core tools do not require AI.
 
 ## Tech stack
 
@@ -102,4 +103,4 @@ Stable and live at https://dev.oriz.in.
 
 ## License
 
-AGPL-3.0-or-later © Chirag Singhal — chirag@oriz.in
+MIT © Chirag Singhal — chirag@oriz.in

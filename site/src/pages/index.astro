@@ -5,19 +5,19 @@ import Base from '~/layouts/Base.astro'
 ---
 
 <Base>
-  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+  <div class="mx-auto flex w-full max-w-7xl flex-col lg:flex-row lg:gap-8">
     <ToolSidebar />
     <article class="min-w-0 flex-1">
       <div class="space-y-2">
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Free developer multitool</h1>
-        <p class="text-lg text-muted-foreground">
-          Ten tools: JSON, base64, JWT, URL, UUID, time, cron, hash, diff and regex. They run in your browser, with no upload and no signup.
+        <h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">Free developer multitool</h1>
+        <p class="oriz-reading max-w-prose text-muted-foreground">
+          Ten tools: JSON, base64, JWT, URL, UUID, time, cron, hash, diff and regex. Core tools run locally with no signup. Optional AI actions send input to third-party services.
         </p>
       </div>
-      <div class="mt-6">
+      <div class="dev-workbench mt-6 min-w-0">
         <Workbench client:load />
       </div>
-      <p class="mt-10 text-sm text-muted-foreground">
+      <p class="mt-10 max-w-prose text-sm leading-relaxed text-pretty text-muted-foreground">
         Optional AI explanations use third-party AI services. Do not enter private data into them.
       </p>
     </article>

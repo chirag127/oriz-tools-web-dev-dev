@@ -11,7 +11,7 @@ interface Props {
 }
 const {
   title = 'Oriz Dev: free online developer multitool (no signup)',
-  description = 'Free developer multitool: JSON format/validate, base64, JWT decode, URL encode, UUID, timestamp, cron explainer, hash, diff, regex tester. 100% in your browser, no upload, no signup.',
+  description = 'Free developer multitool: JSON, base64, JWT decode, URL, UUID, timestamp, cron, hash, diff and regex. Core tools run locally; optional AI sends input to third-party services. No signup.',
 } = Astro.props as Props
 const ogImage = new URL('/icons/icon-512.png', Astro.site).href
 const jsonLd = [
@@ -49,5 +49,5 @@ const nav = [
   </Fragment>
   <Header slot="header" name="Oriz Dev" homeHref="/" section="Dev" nav={nav} tools={tools} />
   <slot />
-  <Footer slot="footer" name="Oriz Dev" blurb="Ten developer tools in one page. Everything runs in your browser." sectionTitle="Dev" links={nav} toolsTitle="Tools" tools={tools.slice(0, 8)} credit="100% client-side. No upload, no signup." />
+  <Footer slot="footer" name="Oriz Dev" blurb="Ten developer tools in one page. Core tools run locally; optional AI uses third-party services." sectionTitle="Dev" links={nav} toolsTitle="Tools" tools={tools.slice(0, 8)} credit="No signup. Optional AI actions send input to third-party services." />
 </Base>

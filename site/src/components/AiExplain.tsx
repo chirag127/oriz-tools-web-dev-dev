@@ -55,6 +55,9 @@ export default function AiExplain({ kind, value, label }: { kind: Kind; value: s
         </Button>
         <Badge variant="outline">AI · optional · third-party services</Badge>
       </div>
+      <p className="text-sm text-muted-foreground">
+        This AI action sends the selected input to third-party services. Do not include private data.
+      </p>
       {busy && <p className="text-sm text-muted-foreground">asking AI services…</p>}
       {err && <Problem>{err}</Problem>}
       {out && (

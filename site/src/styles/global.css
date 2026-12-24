@@ -1,12 +1,13 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
 code, kbd, samp, pre { font-family: var(--font-mono); }
 
 @layer components {
-  .out { white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.55; margin: 0; }
+  .dev-workbench :where([data-slot="card"], [data-slot="card-content"], [data-slot="tabs-content"]) { min-width: 0; }
+  .dev-workbench [data-slot="card-title"] { flex-wrap: wrap; overflow-wrap: anywhere; }
+  .dev-workbench [data-slot="badge"] { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .out { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.55; margin: 0; }
   .ok { color: oklch(0.55 0.15 150); }
   .diff-add { display: block; background: oklch(0.9 0.1 150 / 45%); }
   .diff-del { display: block; background: oklch(0.88 0.1 25 / 45%); }
@@ -17,3 +18,7 @@ code, kbd, samp, pre { font-family: var(--font-mono); }
 .dark .ok { color: oklch(0.8 0.15 150); }
 .dark .diff-add { background: oklch(0.4 0.1 150 / 45%); }
 .dark .diff-del { background: oklch(0.4 0.12 25 / 45%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-workbench [data-slot="textarea"] { transition: none; }
+}

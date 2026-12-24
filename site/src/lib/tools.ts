@@ -147,6 +147,7 @@ export function timeFromEpoch(input: string): { ok: boolean; view?: TimeView; er
     if (Number.isNaN(ms)) return { ok: false, error: 'unparseable date/time' }
   }
   const d = new Date(ms)
+  if (Number.isNaN(d.getTime())) return { ok: false, error: 'date/time out of range' }
   return {
     ok: true,
     error: '',
@@ -229,7 +230,10 @@ export function runRegex(pattern: string, flags: string, text: string): RegexRes
       groups: m.slice(1).map((g) => g ?? ''),
       named: { ...(m.groups ?? {}) } as Record<string, string>,
     })
-    if (m[0] === '') re.lastIndex++
+    if (m[0] === '') {
+      const point = text.codePointAt(re.lastIndex)
+      re.lastIndex += (re.unicode || re.unicodeSets) && point !== undefined && point > 0xffff ? 2 : 1
+    }
     if (++guard > 100000) break
   }
   return { ok: true, matches: out, error: '' }

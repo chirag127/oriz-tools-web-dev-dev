@@ -599,6 +599,9 @@ function GenRegex({ onUse }: { onUse: (re: string) => void }) {
   }
   return (
     <Result title="ai" tag="generate regex from description">
+      <p className="text-sm text-muted-foreground">
+        Generate sends your description to third-party AI services. Do not include private data.
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <Input
           className="min-w-0 flex-1 font-mono"
@@ -721,7 +724,7 @@ export default function Workbench() {
         </TabsContent>
       </Tabs>
       <p className="text-sm text-muted-foreground">
-        Press 0 to 9 to switch tools. Everything runs in your browser.
+        Press 0 to 9 to switch tools. Core tools run locally. Optional AI actions send input to third-party services.
       </p>
     </section>
   )
