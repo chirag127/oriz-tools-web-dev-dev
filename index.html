@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="oriz-static">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About oriz·dev — developer multitool</title>
+<meta name="description" content="About oriz-dev: a free, 100% client-side developer multitool — JSON, base64, JWT, UUID, cron, hash, diff, regex — with optional g4f AI. Info page for the project." />
+<link rel="canonical" href="https://chirag127.github.io/oriz-dev/" />
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1" class="oriz-page oriz-reading">
+    <span class="badge">About this project</span>
+    <h1>oriz<span class="dot">·</span>dev</h1>
+    <p class="tag">A free developer multitool — JSON, base64, JWT, UUID, cron, hash, diff, regex — that runs 100% in your browser.</p>
+
+    <div class="cta">
+      <a class="btn btn--primary" href="https://dev.oriz.in">Open the app →</a>
+      <a class="btn" href="https://github.com/chirag127/oriz-dev">Source on GitHub</a>
+      <a class="btn" href="https://dev.oriz.in/llms.txt">llms.txt</a>
+    </div>
+
+    <section class="oriz-card">
+      <h2>What it is</h2>
+      <p class="muted" style="margin:0;">
+        oriz·dev is a keyboard-first terminal for everyday developer chores: ten tools on one page, no servers involved.
+        Paste something, pick a tool with keys <code>0</code>–<code>9</code>, get output instantly. This page is the
+        <b>info / about</b> page — the actual tool lives at <a href="https://dev.oriz.in">dev.oriz.in</a>.
+      </p>
+    </section>
+
+    <section class="oriz-card">
+      <h2>Key features</h2>
+      <ul>
+        <li><b>JSON</b> — format, validate, minify</li>
+        <li><b>Base64</b> — UTF-8-safe encode / decode</li>
+        <li><b>JWT</b> — decode header + payload, check expiry (secret never sent)</li>
+        <li><b>URL</b> — encode / decode components</li>
+        <li><b>UUID</b> — crypto v4, bulk generate</li>
+        <li><b>Timestamp</b> — epoch ⇄ ISO ⇄ local, live clock, relative time</li>
+        <li><b>Cron</b> — explain a 5-field schedule in plain English</li>
+        <li><b>Hash</b> — SHA-1/256/384/512 over text or a dropped file</li>
+        <li><b>Diff</b> — line-level LCS diff with +/- stats</li>
+        <li><b>Regex</b> — live tester + AI-generate from a description</li>
+      </ul>
+    </section>
+
+    <section class="oriz-card">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>Client-only Astro</b> — static site, small React 19 islands, Tailwind v4.</li>
+        <li><b>AI via g4f</b> — optional polish through <a href="https://github.com/chirag127/design-system"><code>@chirag127/oz-ai</code></a> (wraps g4f / gpt4free, multi-provider failover, no API key).</li>
+        <li><b>PWA-installable</b> — install it from a supporting browser for app-like, offline-capable use.</li>
+        <li><b>100% in-browser</b> — no upload, no signup, no key. Native APIs (<code>crypto.subtle</code>, <code>JSON.parse</code>, <code>Intl</code>, <code>RegExp</code>) do the work locally.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="https://dev.oriz.in">Live app</a> · <a href="https://github.com/chirag127/oriz-dev">Source</a> · MIT © 2026 Chirag Singhal
+    </footer>
+  </main>
+</body>
+</html>
