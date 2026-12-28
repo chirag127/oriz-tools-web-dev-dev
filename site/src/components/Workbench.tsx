@@ -377,7 +377,7 @@ function HashTool() {
             </TabsTrigger>
           ))}
         </TabsList>
-      </Tabs>
+        <TabsContent value={algo} className="flex flex-col gap-3">
       <Card
         size="sm"
         onDragOver={(e) => {
@@ -412,6 +412,7 @@ function HashTool() {
             <input
               ref={fileRef}
               type="file"
+              aria-label="File to hash"
               className="sr-only"
               onChange={(e) => {
                 const f = e.target.files?.[0]
@@ -431,6 +432,8 @@ function HashTool() {
       <div className="flex items-center">
         <CopyButton text={digest} />
       </div>
+        </TabsContent>
+      </Tabs>
     </div>
   )
 }
@@ -711,8 +714,8 @@ export default function Workbench() {
             </TabsTrigger>
           ))}
         </TabsList>
-        <TabsContent value={active} id="tool">
-          <Card>
+        <TabsContent value={active}>
+          <Card id="tool" tabIndex={-1}>
             <CardHeader>
               <CardTitle>{activeTool?.label}</CardTitle>
               <CardDescription>{activeTool?.brief}</CardDescription>
