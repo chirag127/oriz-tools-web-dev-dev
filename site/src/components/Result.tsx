@@ -7,7 +7,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-} from '@chirag127/oriz-shell'
+} from '@chirag127/oriz-ui'
 import { type ReactNode, useState } from 'react'
 
 export function Result({ title, tag, children, className }: { title: ReactNode; tag?: string; children: ReactNode; className?: string }) {

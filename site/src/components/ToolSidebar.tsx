@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@chirag127/oriz-shell';
+} from '@chirag127/oriz-ui';
 import { useState } from 'react';
 import { TOOLS } from '../lib/catalogue';
 

@@ -1,4 +1,4 @@
-import { Badge, Button } from '@chirag127/oriz-shell'
+import { Badge, Button } from '@chirag127/oriz-ui'
 import { useState } from 'react'
 import { ask } from '../lib/ai'
 import { Problem, Result } from './Result'

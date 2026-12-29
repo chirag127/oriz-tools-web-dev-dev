@@ -14,7 +14,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@chirag127/oriz-shell'
+} from '@chirag127/oriz-ui'
 import { type ReactElement, useEffect, useMemo, useRef, useState } from 'react'
 import { ask } from '../lib/ai'
 import { TOOLS, type ToolId } from '../lib/catalogue'
@@ -35,7 +35,7 @@ import {
 } from '../lib/tools'
 import AiExplain from './AiExplain'
 import { CopyButton, Problem, Result } from './Result'
-import { Textarea } from './ui/textarea'
+import { Textarea } from '@chirag127/oriz-ui/textarea'
 
 // ---------------- individual tools ----------------
 
@@ -46,7 +46,7 @@ function JsonTool() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="json-in">input</Label>
-        <Textarea
+        <Textarea className="min-h-44 resize-y font-mono"
           id="json-in"
           value={input}
           spellCheck={false}
@@ -84,7 +84,7 @@ function Base64Tool() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="b64-in">input</Label>
-        <Textarea
+        <Textarea className="min-h-44 resize-y font-mono"
           id="b64-in"
           value={input}
           spellCheck={false}
@@ -141,7 +141,7 @@ function JwtTool() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="jwt-in">jwt</Label>
-        <Textarea
+        <Textarea className="min-h-44 resize-y font-mono"
           id="jwt-in"
           value={token}
           spellCheck={false}
@@ -180,7 +180,7 @@ function UrlTool() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="url-in">input</Label>
-        <Textarea
+        <Textarea className="min-h-44 resize-y font-mono"
           id="url-in"
           value={input}
           spellCheck={false}
@@ -399,7 +399,7 @@ function HashTool() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <Textarea
+          <Textarea className="min-h-44 resize-y font-mono"
             value={text}
             spellCheck={false}
             placeholder="text to hash… or drop a file here"
@@ -456,11 +456,11 @@ function DiffTool() {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="diff-a">A (original)</Label>
-          <Textarea id="diff-a" value={a} spellCheck={false} onChange={(e) => setA(e.target.value)} />
+          <Textarea className="min-h-44 resize-y font-mono" id="diff-a" value={a} spellCheck={false} onChange={(e) => setA(e.target.value)} />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="diff-b">B (changed)</Label>
-          <Textarea id="diff-b" value={b} spellCheck={false} onChange={(e) => setB(e.target.value)} />
+          <Textarea className="min-h-44 resize-y font-mono" id="diff-b" value={b} spellCheck={false} onChange={(e) => setB(e.target.value)} />
         </div>
       </div>
       {ops.length > 0 && (
@@ -534,7 +534,7 @@ function RegexTool() {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="rx-txt">test string</Label>
-        <Textarea
+        <Textarea className="min-h-44 resize-y font-mono"
           id="rx-txt"
           value={text}
           spellCheck={false}
