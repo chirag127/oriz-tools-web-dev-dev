@@ -1,6 +1,6 @@
 # oriz·dev — developer multitool
 
-**Live app:** https://dev.oriz.in
+**Live app:** https://oriz.in/apps/dev/
 **Source:** https://github.com/chirag127/oriz-dev
 **License:** MIT © 2026 Chirag Singhal
 
@@ -54,7 +54,7 @@ Live regular-expression tester: enter a pattern and flags, see all matches with 
 
 ## AI (optional polish)
 
-AI features are optional and additive. They can explain a regex, a JWT payload, or a cron expression in plain English, and generate a regex from a description. Powered by the shared `@chirag127/oz-ai` package, which wraps g4f / gpt4free with multi-provider failover and requires no API key. If every provider is down, the core tools still work — AI is never required for any tool.
+AI features are optional and additive. They can explain a regex, a JWT payload, or a cron expression in plain English, and generate a regex from a description. Powered by the shared `@chirag127/oriz-ai` package, which wraps g4f / gpt4free with multi-provider failover and requires no API key. If every provider is down, the core tools still work — AI is never required for any tool.
 
 ---
 
@@ -66,7 +66,7 @@ Core parsing, hashing, and diffing run locally with native browser APIs: `JSON.p
 
 ## How to use
 
-- Open https://dev.oriz.in.
+- Open https://oriz.in/apps/dev/.
 - Press a number key 0–9 to switch to that tool, or click its tab.
 - Paste or type input; output updates live.
 - For AI features (regex explain/generate, JWT/cron explain), click the AI action only if you intend to send that input to third-party services. No key is needed; do not include private data.
@@ -93,7 +93,7 @@ Core parsing, hashing, and diffing run locally with native browser APIs: `JSON.p
 - Static Astro site with small React 19 islands.
 - Tailwind CSS v4.
 - Shared `@chirag127/oz-*` design packages (oz-tokens-base, oz-chrome, oz-file, oz-ai).
-- Optional AI via `@chirag127/oz-ai` → g4f / gpt4free, multi-provider failover, no key.
+- Optional AI via `@chirag127/oriz-ai` → g4f / gpt4free, multi-provider failover, no key.
 - PWA via `@vite-pwa/astro`.
 - Hosted on Cloudflare Pages. Source at https://github.com/chirag127/oriz-dev.
 

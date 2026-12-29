@@ -1,4 +1,4 @@
-import { createAiClient } from '@chirag127/oz-ai';
+import { createAiClient } from '@chirag127/oriz-ai';
 
 let client: ReturnType<typeof createAiClient> | undefined;
 

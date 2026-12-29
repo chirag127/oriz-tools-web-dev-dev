@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 
 export default defineConfig({
-  site: 'https://dev.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/dev/',
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
@@ -14,6 +15,8 @@ export default defineConfig({
     react(),
     sitemap(),
     AstroPWA({
+      base: '/apps/dev/',
+      scope: '/apps/dev/',
       registerType: 'autoUpdate',
       injectRegister: false,
       includeAssets: [
@@ -29,9 +32,9 @@ export default defineConfig({
       manifest: {
         name: 'Oriz Dev',
         short_name: 'DevTools',
-        id: '/',
-        start_url: '/',
-        scope: '/',
+        id: '/apps/dev/',
+        start_url: '/apps/dev/',
+        scope: '/apps/dev/',
         display: 'standalone',
         orientation: 'any',
         lang: 'en',
@@ -42,23 +45,23 @@ export default defineConfig({
         background_color: '#ffffff',
         theme_color: '#ffffff',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-256.png', sizes: '256x256', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-384.png', sizes: '384x384', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
         screenshots: [
           {
-            src: '/screenshots/desktop.png',
+            src: 'screenshots/desktop.png',
             sizes: '1280x800',
             type: 'image/png',
             form_factor: 'wide',
             label: 'oriz DevTools — desktop',
           },
           {
-            src: '/screenshots/mobile.png',
+            src: 'screenshots/mobile.png',
             sizes: '390x844',
             type: 'image/png',
             form_factor: 'narrow',
@@ -68,7 +71,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff,woff2}'],
-        navigateFallback: '/',
+        navigateFallback: '/apps/dev/',
+        navigateFallbackAllowlist: [/^\/apps\/dev\//],
+        navigateFallbackDenylist: [/^\/apps\/dev\/\.well-known\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

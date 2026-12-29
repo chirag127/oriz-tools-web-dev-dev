@@ -13,7 +13,9 @@ const {
   title = 'Oriz Dev: free online developer multitool (no signup)',
   description = 'Free developer multitool: JSON, base64, JWT decode, URL, UUID, timestamp, cron, hash, diff and regex. Core tools run locally; optional AI sends input to third-party services. No signup.',
 } = Astro.props as Props
-const ogImage = new URL('/icons/icon-512.png', Astro.site).href
+const B = import.meta.env.BASE_URL
+const SITE = new URL(B, Astro.site).href
+const ogImage = new URL('icons/icon-512.png', SITE).href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -21,33 +23,33 @@ const jsonLd = [
     name: 'Oriz Dev developer multitool',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',
-    url: 'https://dev.oriz.in',
+    url: SITE,
     description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
 ]
-const tools = TOOLS.map((t) => ({ label: t.label, href: `/#${t.id}` }))
+const tools = TOOLS.map((t) => ({ label: t.label, href: `${B}#${t.id}` }))
 const nav = [
   { label: 'Source', href: 'https://github.com/chirag127/oriz-dev' },
 ]
 ---
-<Base title={title} description={description} siteName="Oriz Dev" siteUrl="https://dev.oriz.in" jsonLd={jsonLd}>
+<Base title={title} description={description} siteName="Oriz Dev" siteUrl={SITE} jsonLd={jsonLd}>
   <Fragment slot="head">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href={`${B}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${B}icons/icon-192.png`} />
     <script>
       import { registerSW } from 'virtual:pwa-register'
       registerSW({ immediate: true })
     </script>
   </Fragment>
-  <Header slot="header" name="Oriz Dev" homeHref="/" section="Dev" nav={nav} tools={tools} />
+  <Header slot="header" name="Oriz Dev" homeHref={B} section="Dev" nav={nav} tools={tools} />
   <slot />
   <Footer slot="footer" name="Oriz Dev" blurb="Ten developer tools in one page. Core tools run locally; optional AI uses third-party services." sectionTitle="Dev" links={nav} toolsTitle="Tools" tools={tools.slice(0, 8)} credit="No signup. Optional AI actions send input to third-party services." />
 </Base>

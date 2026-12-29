@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-dev?style=flat-square)](https://github.com/chirag127/oriz-dev/commits)
 [![Built with Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 
-**Live app:** https://dev.oriz.in · **GHP landing:** https://chirag127.github.io/oriz-dev/ · **Repo:** https://github.com/chirag127/oriz-dev
+**Live app:** https://oriz.in/apps/dev/ · **GHP landing:** https://chirag127.github.io/oriz-dev/ · **Repo:** https://github.com/chirag127/oriz-dev
 
 If this is useful, please ⭐ [star the repo](https://github.com/chirag127/oriz-dev) — it helps others find it.
 
@@ -91,7 +91,7 @@ No configuration required — the app is fully client-side. The optional AI feat
 
 ## Part of the oriz family
 
-oriz-dev is one of ~80 small, single-purpose tools in the [oriz](https://blog.oriz.in) family — each doing one thing well and running **$0 on the Cloudflare free tier**. Start at the hub, [oriz-home](https://oriz.in), or try a sibling like [oriz-md](https://md.oriz.in) (Markdown studio) or [oriz-qr](https://qr.oriz.in) (QR studio).
+oriz-dev is one of ~80 small, single-purpose tools in the [oriz](https://blog.oriz.in) family — each doing one thing well and running **$0 on the Cloudflare free tier**. Start at the hub, [oriz-home](https://oriz.in), or try a sibling like [oriz-md](https://oriz.in/apps/markdown/) (Markdown studio) or [oriz-qr](https://qr.oriz.in) (QR studio).
 
 ## Contributing
 
@@ -99,7 +99,7 @@ Issues and PRs welcome. Keep it client-side and dependency-light; each tool's lo
 
 ## Status
 
-Stable and live at https://dev.oriz.in.
+Stable and live at https://oriz.in/apps/dev/.
 
 ## License
 
