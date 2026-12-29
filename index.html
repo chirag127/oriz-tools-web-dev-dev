@@ -9,9 +9,18 @@
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -42,9 +51,9 @@
     <p class="tag">A free developer multitool — JSON, base64, JWT, UUID, cron, hash, diff, regex — that runs 100% in your browser.</p>
 
     <div class="cta">
-      <a class="btn btn--primary" href="https://dev.oriz.in">Open the app →</a>
+      <a class="btn btn--primary" href="https://oriz.in/apps/dev/">Open the app →</a>
       <a class="btn" href="https://github.com/chirag127/oriz-dev">Source on GitHub</a>
-      <a class="btn" href="https://dev.oriz.in/llms.txt">llms.txt</a>
+      <a class="btn" href="https://oriz.in/apps/dev/llms.txt">llms.txt</a>
     </div>
 
     <section class="oriz-card">
@@ -52,7 +61,7 @@
       <p class="muted" style="margin:0;">
         oriz·dev is a keyboard-first terminal for everyday developer chores: ten tools on one page, no servers involved.
         Paste something, pick a tool with keys <code>0</code>–<code>9</code>, get output instantly. This page is the
-        <b>info / about</b> page — the actual tool lives at <a href="https://dev.oriz.in">dev.oriz.in</a>.
+        <b>info / about</b> page — the actual tool lives at <a href="https://oriz.in/apps/dev/">oriz.in/apps/dev/</a>.
       </p>
     </section>
 
@@ -83,7 +92,7 @@
     </section>
 
     <footer>
-      <a href="https://dev.oriz.in">Live app</a> · <a href="https://github.com/chirag127/oriz-dev">Source</a> · MIT © 2026 Chirag Singhal
+      <a href="https://oriz.in/apps/dev/">Live app</a> · <a href="https://github.com/chirag127/oriz-dev">Source</a> · MIT © 2026 Chirag Singhal
     </footer>
   </main>
 </body>
