@@ -1,0 +1,30 @@
+# oriz·dev — developer multitool
+
+> Keyboard-first developer multitool. Ten dev tools in one page: JSON, base64, JWT, URL, UUID, timestamp, cron, hash, diff, regex. Core tools run locally with no signup or API key. Optional AI actions send input to third-party services; do not include private data. Static Astro + React 19, Tailwind v4, PWA-installable.
+
+## Live app
+
+- [oriz.in/apps/dev/](https://oriz.in/apps/dev/): the tool itself — press 0–9 to switch tools.
+
+## Tools
+
+- [JSON](https://oriz.in/apps/dev/): format, validate, minify via native `JSON.parse`.
+- [Base64](https://oriz.in/apps/dev/): UTF-8-safe encode / decode.
+- [JWT](https://oriz.in/apps/dev/): decode header + payload, expiry check — signature secret never sent.
+- [URL](https://oriz.in/apps/dev/): encode / decode URI components.
+- [UUID](https://oriz.in/apps/dev/): crypto v4, bulk generate.
+- [Timestamp](https://oriz.in/apps/dev/): epoch ⇄ ISO ⇄ local, live clock, relative time.
+- [Cron](https://oriz.in/apps/dev/): explain a 5-field cron schedule in plain English.
+- [Hash](https://oriz.in/apps/dev/): SHA-1/256/384/512 over text or a dropped file via `crypto.subtle`.
+- [Diff](https://oriz.in/apps/dev/): line-level LCS diff with +/- stats.
+- [Regex](https://oriz.in/apps/dev/): live tester (matches, groups, highlight) + AI-generate from a description.
+
+## AI (optional)
+
+- [AI polish](https://oriz.in/apps/dev/): explain a regex / JWT payload / cron expression, or generate a regex from plain English — powered by [@chirag127/oriz-ai](https://github.com/chirag127/design-system) wrapping g4f/gpt4free with multi-provider failover, no key. AI actions send the selected input to third-party services. Core tools work without AI.
+
+## Meta
+
+- [Source (GitHub)](https://github.com/chirag127/oriz-dev): MIT-licensed.
+- [About / info page](https://chirag127.github.io/oriz-dev/): what the project is.
+- [Full LLM text](https://oriz.in/apps/dev/llms-full.txt): complete site content as markdown.

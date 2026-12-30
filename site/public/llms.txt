@@ -21,7 +21,7 @@
 
 ## AI (optional)
 
-- [AI polish](https://oriz.in/apps/dev/): explain a regex / JWT payload / cron expression, or generate a regex from plain English — powered by [@chirag127/oriz-ai](https://github.com/chirag127/design-system) wrapping g4f/gpt4free with multi-provider failover, no key. AI actions send the selected input to third-party services. Core tools work without AI.
+- [AI polish](https://oriz.in/apps/dev/): explain a regex, JWT payload or cron expression, or generate a regex from plain English. Regex and cron actions may send input to third-party services with provider failover. On explicit request, JWT explanation sends only the decoded payload with a no-log privacy floor: an available on-device model, an explicitly enabled loopback server or an eligible provider marked nonlogging may be used. It fails closed if none is available. Local servers may log, and provider claims are not independently verified. Avoid tokens, secrets and sensitive claims. Core tools work without AI.
 
 ## Meta
 

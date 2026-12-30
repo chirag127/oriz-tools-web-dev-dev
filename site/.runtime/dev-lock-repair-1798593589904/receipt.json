@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "install",
+    "--offline",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--package-lock=true",
+    "--no-save"
+  ],
+  "beforeLockSha256": "4f987dd214fe092aea37c50b10b6a5ed5a9ad98be1f6bb8e80125ade8ed00392",
+  "afterLockSha256": "4f987dd214fe092aea37c50b10b6a5ed5a9ad98be1f6bb8e80125ade8ed00392",
+  "status": null,
+  "error": "spawnSync C:\\Program Files\\nodejs\\node.exe ETIMEDOUT",
+  "missing": [],
+  "drift": []
+}

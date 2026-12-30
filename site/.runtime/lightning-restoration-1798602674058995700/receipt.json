@@ -1,0 +1,20 @@
+{
+  "archiveSRI": "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==",
+  "provenance": "npm cache; matches separate Markdown pnpm lock, not Dev lock",
+  "archiveMembers": {
+    "LICENSE": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+    "package.json": "b5ebddf44be90f0f82899482f512de5c2937fee0892dd001041cd17b35bc7699",
+    "README.md": "7a8ce7a98de104127a9414f2ad3d1c36e169609c8c85b0e9c232dc723178bd2c",
+    "lightningcss.win32-x64-msvc.node": "d043df0f0675e7fffed4cf8b8c33e28639ec9f21d445c21e7fe4985e4a9b5a91"
+  },
+  "originalMembers": {
+    "LICENSE": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e",
+    "lightningcss.win32-x64-msvc.node": "4f2a681c72fb12f40ccb78b5d2b47da03200ed955749906ede56b4ed07caa6ea",
+    "package.json": "b5ebddf44be90f0f82899482f512de5c2937fee0892dd001041cd17b35bc7699",
+    "README.md": "7a8ce7a98de104127a9414f2ad3d1c36e169609c8c85b0e9c232dc723178bd2c"
+  },
+  "retired": "C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-tools\\subs\\oriz-tools-web-dev-dev\\site\\node_modules\\.lightningcss-win32-x64-msvc-CaTSdGor",
+  "quarantine": "C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-tools\\subs\\oriz-tools-web-dev-dev\\site\\.runtime\\lightning-restoration-1798602674058995700\\original",
+  "beforeLockSha256": "181f81bc5a9eb560c14f606645274e18c016c44977dbc9338ab540972c8edcf3",
+  "afterLockSha256": "181f81bc5a9eb560c14f606645274e18c016c44977dbc9338ab540972c8edcf3"
+}

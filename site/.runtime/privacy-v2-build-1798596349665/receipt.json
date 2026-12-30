@@ -1,0 +1,6 @@
+{
+  "slug": "dev",
+  "command": "node node_modules/astro/bin/astro.mjs build",
+  "status": 1,
+  "log": "C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-tools\\subs\\oriz-tools-web-dev-dev\\site\\.runtime\\privacy-v2-build-1798596349665\\build.log"
+}

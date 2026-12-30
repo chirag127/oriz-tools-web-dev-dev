@@ -4,9 +4,9 @@
 **Source:** https://github.com/chirag127/oriz-dev
 **License:** MIT © 2026 Chirag Singhal
 
-A keyboard-first terminal for everyday dev chores. Ten tools, one page, zero servers.
+A keyboard-first terminal for everyday dev chores. Ten tools, one page, local core tools.
 
-Core tools run locally. No signup or API key. Optional AI actions send the selected input to third-party services. Do not include private data.
+Core tools run locally. No signup or API key. Optional AI actions may send input to providers. Do not include private data.
 
 ---
 
@@ -14,7 +14,7 @@ Core tools run locally. No signup or API key. Optional AI actions send the selec
 
 free developer multitool
 
-Ten dev tools in one page — JSON, base64, JWT, URL, UUID, time, cron, hash, diff, regex. Core tools run locally with no signup. Optional AI actions send input to third-party services via g4f. Pick a tab to start. Press 0–9 to switch tools.
+Ten dev tools in one page — JSON, base64, JWT, URL, UUID, time, cron, hash, diff, regex. Core tools run locally with no signup. Optional AI actions may send input to providers. Pick a tab to start. Press 0–9 to switch tools.
 
 ---
 
@@ -27,7 +27,7 @@ Format, validate, and minify JSON. Uses the browser's native `JSON.parse` / `JSO
 UTF-8-safe encode and decode. Handles multibyte characters correctly (native `btoa` is latin1-only) by round-tripping through `TextEncoder`/`TextDecoder`. Decode reports invalid base64 clearly.
 
 ### 3. JWT
-Decode a JSON Web Token locally: splits the three dot-separated segments, base64url-decodes the header and payload, and pretty-prints both as JSON. Reads the `exp` claim and reports whether the token is expired or valid-until an ISO timestamp. Signatures are not verified. The optional AI explanation sends the decoded payload to third-party services; avoid private claims.
+Decode a JSON Web Token locally: splits the three dot-separated segments, base64url-decodes the header and payload, and pretty-prints both as JSON. Reads the `exp` claim and reports whether the token is expired or valid-until an ISO timestamp. Signatures are not verified. On explicit request, the optional AI explanation sends only the decoded payload under the no-log privacy floor described below. Avoid tokens, secrets and sensitive claims.
 
 ### 4. URL
 Encode and decode URI components via `encodeURIComponent` / `decodeURIComponent`. Malformed sequences surface a clear error.
@@ -54,13 +54,13 @@ Live regular-expression tester: enter a pattern and flags, see all matches with 
 
 ## AI (optional polish)
 
-AI features are optional and additive. They can explain a regex, a JWT payload, or a cron expression in plain English, and generate a regex from a description. Powered by the shared `@chirag127/oriz-ai` package, which wraps g4f / gpt4free with multi-provider failover and requires no API key. If every provider is down, the core tools still work — AI is never required for any tool.
+AI features are optional and additive. They can explain a regex, a JWT payload, or a cron expression in plain English, and generate a regex from a description. The shared `@chirag127/oriz-ai` package may use g4f and other providers with failover for regex and cron actions. JWT explanations instead require the no-log privacy floor: an available on-device model, an explicitly enabled loopback server or an eligible provider marked nonlogging; the request fails closed if none is available. Local servers may log, and provider claims are not independently verified. Core tools work without AI.
 
 ---
 
 ## Privacy
 
-Core parsing, hashing, and diffing run locally with native browser APIs: `JSON.parse`, `atob`/`btoa`, `TextEncoder`, `crypto.subtle`, `crypto.randomUUID`, `Intl`, and `RegExp`. Optional AI actions send the selected regex, decoded JWT payload, cron expression, or generation description to third-party services. Do not send tokens, personal data, credentials, or confidential content through those actions. Core tools do not require AI.
+Core parsing, hashing, and diffing run locally with native browser APIs: `JSON.parse`, `atob`/`btoa`, `TextEncoder`, `crypto.subtle`, `crypto.randomUUID`, `Intl`, and `RegExp`. Optional regex and cron AI actions may send selected input to third-party services. An explicitly requested JWT explanation sends only the decoded payload to an eligible destination under the no-log floor described above; local servers may log and provider claims are not independently verified. Do not include tokens, personal data, credentials, confidential content or sensitive claims. Core tools do not require AI.
 
 ---
 
@@ -69,18 +69,18 @@ Core parsing, hashing, and diffing run locally with native browser APIs: `JSON.p
 - Open https://oriz.in/apps/dev/.
 - Press a number key 0–9 to switch to that tool, or click its tab.
 - Paste or type input; output updates live.
-- For AI features (regex explain/generate, JWT/cron explain), click the AI action only if you intend to send that input to third-party services. No key is needed; do not include private data.
+- For AI features, click an action only if you intend to send its input to an eligible destination. Regex and cron actions may use third-party services; JWT explanation uses the no-log floor above and fails closed if none is available. Do not include private data.
 - Installable as a PWA (Progressive Web App) from a supporting browser for offline-capable, app-like use.
 
 ---
 
 ## FAQ
 
-**Is my data sent anywhere?** Core tools run with native browser APIs inside your tab. Files dropped for hashing are not uploaded. Optional AI actions send the selected input to third-party services.
+**Is my data sent anywhere?** Core tools run with native browser APIs inside your tab. Files dropped for hashing are not uploaded. Optional regex and cron AI actions may send input to third-party services. JWT explanation sends the decoded payload only on request, subject to the no-log floor above.
 
 **Do I need to sign up or pay?** No. It is free, requires no signup, and has no API key.
 
-**Does the JWT tool verify signatures?** No. Local decoding checks the header/payload and expiry only. The optional AI explanation sends the decoded payload to third-party services, so do not use it with private claims.
+**Does the JWT tool verify signatures?** No. Local decoding checks the header/payload and expiry only. The optional AI explanation sends the decoded payload on request under the no-log floor above; avoid private or sensitive claims.
 
 **What if the AI is down?** Every core tool works without AI. AI is optional polish only.
 
@@ -93,7 +93,7 @@ Core parsing, hashing, and diffing run locally with native browser APIs: `JSON.p
 - Static Astro site with small React 19 islands.
 - Tailwind CSS v4.
 - Shared `@chirag127/oz-*` design packages (oz-tokens-base, oz-chrome, oz-file, oz-ai).
-- Optional AI via `@chirag127/oriz-ai` → g4f / gpt4free, multi-provider failover, no key.
+- Optional AI via `@chirag127/oriz-ai`; regex and cron actions may use g4f and other providers. JWT explanation requires the no-log floor above.
 - PWA via `@vite-pwa/astro`.
 - Hosted on Cloudflare Pages. Source at https://github.com/chirag127/oriz-dev.
 

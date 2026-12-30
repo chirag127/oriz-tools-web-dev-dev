@@ -70,26 +70,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff,woff2}', 'THIRD-PARTY-NOTICES.txt'],
         navigateFallback: '/apps/dev/',
         navigateFallbackAllowlist: [/^\/apps\/dev\//],
-        navigateFallbackDenylist: [/^\/apps\/dev\/\.well-known\//],
+        navigateFallbackDenylist: [/^\/apps\/dev\/\.well-known\//, /^\/apps\/dev\/THIRD-PARTY-NOTICES\.txt(?:\?|$)/],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        runtimeCaching: [
-          {
-            urlPattern:
-              /^https:\/\/([a-z0-9-]+\.)?(pollinations\.ai|deepinfra\.com|puter\.com|g4f\.dev)\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'oz-ai-net',
-              networkTimeoutSeconds: 10,
-              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
-        ],
       },
       devOptions: { enabled: false },
     }),

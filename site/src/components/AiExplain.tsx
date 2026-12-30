@@ -39,7 +39,7 @@ export default function AiExplain({ kind, value, label }: { kind: Kind; value: s
     setOut('')
     try {
       const { system, user } = PROMPTS[kind](value)
-      setOut(await ask(user, system))
+      setOut(await ask(user, system, kind === 'jwt' ? 'no-log' : undefined))
     } catch {
       setErr('all AI providers unreachable — core tool still works without AI')
     } finally {
@@ -56,7 +56,9 @@ export default function AiExplain({ kind, value, label }: { kind: Kind; value: s
         <Badge variant="outline">AI · optional · third-party services</Badge>
       </div>
       <p className="text-sm text-muted-foreground">
-        This AI action sends the selected input to third-party services. Do not include private data.
+        {kind === 'jwt'
+          ? 'Only the decoded payload is sent to an available on-device model, an explicitly enabled loopback server, or an eligible provider marked nonlogging. Local servers may log; provider practices are not independently verified. Do not include tokens, secrets, or sensitive claims.'
+          : 'This AI action sends the selected input to third-party services. Do not include private data.'}
       </p>
       {busy && <p className="text-sm text-muted-foreground">asking AI services…</p>}
       {err && <Problem>{err}</Problem>}

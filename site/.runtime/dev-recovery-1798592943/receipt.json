@@ -1,0 +1,94 @@
+{
+  "beforeLockSha256": "4f987dd214fe092aea37c50b10b6a5ed5a9ad98be1f6bb8e80125ade8ed00392",
+  "packages": [
+    {
+      "path": "node_modules/@astrojs/internal-helpers/node_modules/yaml",
+      "version": "2.9.1"
+    },
+    {
+      "path": "node_modules/@babel/runtime",
+      "version": "8.1.8"
+    },
+    {
+      "path": "node_modules/ajv",
+      "version": "8.20.0"
+    },
+    {
+      "path": "node_modules/browserslist/node_modules/caniuse-lite",
+      "version": "1.0.30001833"
+    },
+    {
+      "path": "node_modules/miniflare",
+      "version": "5.20261208.1"
+    },
+    {
+      "path": "node_modules/miniflare/node_modules/@speed-highlight/core",
+      "version": "1.2.24"
+    },
+    {
+      "path": "node_modules/miniflare/node_modules/zod",
+      "version": "4.6.6"
+    },
+    {
+      "path": "node_modules/shadcn/node_modules/@dotenvx/dotenvx",
+      "version": "1.75.1"
+    },
+    {
+      "path": "node_modules/shadcn/node_modules/@opentelemetry/api",
+      "version": "1.9.1"
+    },
+    {
+      "path": "node_modules/shadcn/node_modules/@shadcn/registry",
+      "version": "0.3.1"
+    },
+    {
+      "path": "node_modules/shadcn/node_modules/diff",
+      "version": "8.0.4"
+    },
+    {
+      "path": "node_modules/shadcn/node_modules/execa",
+      "version": "9.6.1"
+    },
+    {
+      "path": "node_modules/shadcn/node_modules/undici",
+      "version": "7.30.5"
+    },
+    {
+      "path": "node_modules/svgo/node_modules/csso",
+      "version": "5.0.5"
+    },
+    {
+      "path": "node_modules/svgo/node_modules/csso/node_modules/css-tree",
+      "version": "2.2.1"
+    },
+    {
+      "path": "node_modules/svgo/node_modules/csso/node_modules/mdn-data",
+      "version": "2.0.28"
+    },
+    {
+      "path": "node_modules/undici",
+      "version": "8.13.1"
+    }
+  ],
+  "installExit": "timeout",
+  "afterLockSha256": "4f987dd214fe092aea37c50b10b6a5ed5a9ad98be1f6bb8e80125ade8ed00392",
+  "stillMissing": [
+    "node_modules/@astrojs/internal-helpers/node_modules/yaml",
+    "node_modules/@babel/runtime",
+    "node_modules/ajv",
+    "node_modules/browserslist/node_modules/caniuse-lite",
+    "node_modules/miniflare",
+    "node_modules/miniflare/node_modules/@speed-highlight/core",
+    "node_modules/miniflare/node_modules/zod",
+    "node_modules/shadcn/node_modules/@dotenvx/dotenvx",
+    "node_modules/shadcn/node_modules/@opentelemetry/api",
+    "node_modules/shadcn/node_modules/@shadcn/registry",
+    "node_modules/shadcn/node_modules/diff",
+    "node_modules/shadcn/node_modules/execa",
+    "node_modules/shadcn/node_modules/undici",
+    "node_modules/svgo/node_modules/csso",
+    "node_modules/svgo/node_modules/csso/node_modules/css-tree",
+    "node_modules/svgo/node_modules/csso/node_modules/mdn-data",
+    "node_modules/undici"
+  ]
+}

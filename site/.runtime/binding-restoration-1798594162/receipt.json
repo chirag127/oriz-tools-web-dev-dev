@@ -1,0 +1,11 @@
+{
+  "files": {
+    "astro.win32-x64-msvc.node": "37cfd2605995c9c60c20ca3f6282cadc84192029029a1da2b166cb9fb01c4cc3",
+    "package.json": "936b46e758d56ee22be70c238d0e537f184c244aa8706861d86b031299ddfc44",
+    "README.md": "60ac05cb5d943806ef00e52408b23f3f4847322b724978b19a140704099dd6d8"
+  },
+  "beforeLock": "4f987dd214fe092aea37c50b10b6a5ed5a9ad98be1f6bb8e80125ade8ed00392",
+  "afterLock": "4f987dd214fe092aea37c50b10b6a5ed5a9ad98be1f6bb8e80125ade8ed00392",
+  "retiredPreserved": "C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-tools\\subs\\oriz-tools-web-dev-dev\\site\\node_modules\\@astrojs\\.compiler-binding-win32-x64-msvc-8q0McwBO",
+  "quarantine": "C:\\ws\\repos\\own\\public\\oriz-site\\subs\\oriz-tools\\subs\\oriz-tools-web-dev-dev\\site\\.runtime\\binding-restoration-1798594162\\corrupt-binding"
+}
